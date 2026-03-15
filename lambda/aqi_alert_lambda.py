@@ -3,7 +3,7 @@ import boto3
 
 sns = boto3.client('sns')
 
-TOPIC_ARN = "arn:aws:sns:ap-south-1:679846927794:my_topic"
+TOPIC_ARN = "ARN"
 
 THRESHOLD = 200
 
