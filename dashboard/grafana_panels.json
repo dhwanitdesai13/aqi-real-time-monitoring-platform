@@ -1,0 +1,82 @@
+{
+  "id": 2,
+  "type": "bargauge",
+  "title": "New panel",
+  "gridPos": {
+    "x": 0,
+    "y": 0,
+    "h": 8,
+    "w": 12
+  },
+  "fieldConfig": {
+    "defaults": {
+      "mappings": [],
+      "thresholds": {
+        "mode": "absolute",
+        "steps": [
+          {
+            "value": null,
+            "color": "green"
+          },
+          {
+            "value": 80,
+            "color": "red"
+          }
+        ]
+      },
+      "color": {
+        "mode": "thresholds"
+      }
+    },
+    "overrides": []
+  },
+  "pluginVersion": "12.4.1",
+  "targets": [
+    {
+      "format": 0,
+      "rawSQL": "SELECT \r\n    from_iso8601_timestamp(timestamp) AS time,\r\n    aqi\r\nFROM aqi_stream\r\nORDER BY time",
+      "connectionArgs": {
+        "region": "__default",
+        "catalog": "__default",
+        "database": "__default",
+        "resultReuseEnabled": false,
+        "resultReuseMaxAgeInMinutes": 60
+      },
+      "datasource": {
+        "type": "grafana-athena-datasource",
+        "uid": "afg2ypsi3atq8c"
+      },
+      "refId": "A",
+      "table": "aqi_stream",
+      "column": "timestamp"
+    }
+  ],
+  "datasource": {
+    "uid": "afg2ypsi3atq8c",
+    "type": "grafana-athena-datasource"
+  },
+  "options": {
+    "reduceOptions": {
+      "values": false,
+      "calcs": [
+        "lastNotNull"
+      ],
+      "fields": ""
+    },
+    "orientation": "auto",
+    "legend": {
+      "showLegend": false,
+      "displayMode": "list",
+      "placement": "bottom",
+      "calcs": []
+    },
+    "displayMode": "gradient",
+    "valueMode": "color",
+    "namePlacement": "auto",
+    "showUnfilled": true,
+    "sizing": "auto",
+    "minVizWidth": 8,
+    "minVizHeight": 16,
+    "maxVizHeight": 300
+  }
+}
